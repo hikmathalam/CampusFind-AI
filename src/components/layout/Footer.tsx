@@ -31,77 +31,77 @@ export function Footer() {
           </div>
 
           {/* Quick Navigation Links */}
-          <div>
+          <nav aria-label="Footer Navigation">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
               Application
             </h4>
-            <ul className="space-y-2 text-xs font-medium text-slate-600">
+            <ul className="space-y-2 text-xs font-medium text-slate-700">
               <li>
-                <Link href="/" className="hover:text-indigo-600 transition-colors">
+                <Link href="/" className="hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded px-1 -ml-1 transition-colors">
                   Dashboard
                 </Link>
               </li>
               <li>
-                <Link href="/browse" className="hover:text-indigo-600 transition-colors">
+                <Link href="/browse" className="hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded px-1 -ml-1 transition-colors">
                   Browse Campus Feed
                 </Link>
               </li>
               <li>
-                <Link href="/report/lost" className="hover:text-indigo-600 transition-colors">
+                <Link href="/report/lost" className="hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded px-1 -ml-1 transition-colors">
                   Report Lost Item
                 </Link>
               </li>
               <li>
-                <Link href="/report/found" className="hover:text-indigo-600 transition-colors">
+                <Link href="/report/found" className="hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded px-1 -ml-1 transition-colors">
                   Report Found Item
                 </Link>
               </li>
               <li>
-                <Link href="/matches" className="hover:text-indigo-600 transition-colors">
+                <Link href="/matches" className="hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded px-1 -ml-1 transition-colors">
                   AI Matches Center
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-indigo-600 transition-colors">
+                <Link href="/about" className="hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded px-1 -ml-1 transition-colors">
                   How AI Matching Works
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Campus Desks */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
               Campus Drop-off Desks
             </h4>
-            <ul className="space-y-2 text-xs font-medium text-slate-600">
+            <ul className="space-y-2 text-xs font-medium text-slate-700">
               <li className="flex items-start gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" aria-hidden="true" />
                 <span>Library Learning Commons (Desk 1)</span>
               </li>
               <li className="flex items-start gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" aria-hidden="true" />
                 <span>Student Union Front Desk</span>
               </li>
               <li className="flex items-start gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" aria-hidden="true" />
                 <span>Campus Safety & Security HQ</span>
               </li>
               <li className="flex items-start gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-indigo-600 mt-0.5 shrink-0" aria-hidden="true" />
                 <span>Engineering Hall Info Hub</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-slate-200/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="border-t border-slate-200/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 gap-4">
           <p>© {new Date().getFullYear()} CampusFind AI. Built for Smart University Campuses.</p>
           <div className="flex items-center gap-4">
-            <Link href="/about" className="hover:text-slate-900 transition-colors">
+            <Link href="/about" className="hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded px-1 transition-colors">
               Privacy & Safeguards
             </Link>
-            <Link href="/about" className="hover:text-slate-900 transition-colors">
+            <Link href="/about" className="hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded px-1 transition-colors">
               Safety Verification Guidelines
             </Link>
           </div>

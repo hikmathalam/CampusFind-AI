@@ -37,11 +37,18 @@ export function ProgressBar({
   };
 
   return (
-    <div className={cn('w-full space-y-1.5', className)}>
+    <div
+      className={cn('w-full space-y-1.5', className)}
+      role="progressbar"
+      aria-valuenow={percentage}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={label || 'Progress percentage'}
+    >
       {(label || showValue) && (
         <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
           {label && <span>{label}</span>}
-          {showValue && <span className="text-slate-500 font-mono">{percentage}%</span>}
+          {showValue && <span className="text-slate-600 font-mono font-bold">{percentage}%</span>}
         </div>
       )}
       <div className={cn('w-full bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60', sizes[size])}>

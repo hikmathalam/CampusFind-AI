@@ -535,20 +535,93 @@ export async function createMockReport(data: Partial<Report>): Promise<Report> {
   return newReport;
 }
 
+export interface ActivityItem {
+  id: string;
+  type: 'lost_reported' | 'found_reported' | 'match_detected' | 'report_resolved';
+  title: string;
+  description: string;
+  timestamp: string;
+  badgeText: string;
+  badgeColor: string;
+  linkUrl: string;
+}
+
 export async function getDashboardStats() {
   const totalReports = MOCK_REPORTS.length;
-  const lostReports = MOCK_REPORTS.filter((r) => r.type === 'lost').length;
-  const foundReports = MOCK_REPORTS.filter((r) => r.type === 'found').length;
-  const activeMatches = MOCK_MATCHES.filter((m) => m.confidenceScore >= 70).length;
-  const resolvedCases = 148;
-  const aiMatchAccuracy = 94.2;
+  const lostItems = MOCK_REPORTS.filter((r) => r.type === 'lost').length;
+  const foundItems = MOCK_REPORTS.filter((r) => r.type === 'found').length;
+  const potentialMatches = MOCK_MATCHES.filter((m) => m.confidenceScore >= 60).length;
+  const resolvedItems = MOCK_REPORTS.filter((r) => r.status === 'resolved').length;
+  const matchAccuracy = 94.2;
 
   return {
     totalReports,
-    lostReports,
-    foundReports,
-    activeMatches,
-    resolvedCases,
-    aiMatchAccuracy,
+    lostItems,
+    foundItems,
+    potentialMatches,
+    resolvedItems,
+    matchAccuracy,
   };
+}
+
+export async function getRecentActivityFeed(): Promise<ActivityItem[]> {
+  const activities: ActivityItem[] = [];
+
+  // 1. Add Match Detections
+  for (const match of MOCK_MATCHES) {
+    const lostName = match.lostReport?.itemName || 'Item';
+    activities.push({
+      id: `act_${match.id}`,
+      type: 'match_detected',
+      title: `New possible match found — ${match.confidenceScore}% confidence`,
+      description: `${lostName} correlates strongly with turned in report.`,
+      timestamp: match.createdAt,
+      badgeText: `${match.confidenceScore}% Match`,
+      badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
+      linkUrl: `/matches/${match.id}`,
+    });
+  }
+
+  // 2. Add Recent Reports
+  for (const report of MOCK_REPORTS.slice(0, 6)) {
+    if (report.status === 'resolved') {
+      activities.push({
+        id: `act_res_${report.id}`,
+        type: 'report_resolved',
+        title: `Report marked as resolved`,
+        description: `${report.itemName} verified and returned to owner.`,
+        timestamp: report.updatedAt,
+        badgeText: 'Reunited',
+        badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        linkUrl: `/reports/${report.id}`,
+      });
+    } else if (report.type === 'lost') {
+      activities.push({
+        id: `act_lost_${report.id}`,
+        type: 'lost_reported',
+        title: `New lost item reported`,
+        description: `${report.itemName} reported lost at ${report.location.split('(')[0].trim()}.`,
+        timestamp: report.createdAt,
+        badgeText: 'Lost Item',
+        badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+        linkUrl: `/reports/${report.id}`,
+      });
+    } else {
+      activities.push({
+        id: `act_found_${report.id}`,
+        type: 'found_reported',
+        title: `New found item reported`,
+        description: `${report.itemName} turned in at ${report.storageLocation ? report.storageLocation.split('(')[0].trim() : report.location}.`,
+        timestamp: report.createdAt,
+        badgeText: 'Found Item',
+        badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        linkUrl: `/reports/${report.id}`,
+      });
+    }
+  }
+
+  // Sort chronological descending
+  return activities.sort(
+    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+  );
 }

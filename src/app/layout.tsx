@@ -24,10 +24,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={plusJakartaSans.variable}>
-      <body className="font-['Plus_Jakarta_Sans',sans-serif] bg-slate-50/70 text-slate-900 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900 antialiased">
+      <body className="font-['Plus_Jakarta_Sans',sans-serif] bg-slate-50/70 text-slate-900 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900 antialiased overflow-x-hidden">
+        {/* Accessible Skip Link for keyboard and screen reader navigation */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-indigo-600 focus:text-white focus:font-bold focus:rounded-xl focus:shadow-xl focus:ring-2 focus:ring-white focus:outline-none transition-all"
+        >
+          Skip to main content
+        </a>
         <ToastProvider>
           <Navbar />
-          <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+          <main id="main-content" tabIndex={-1} className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 focus:outline-none">
             {children}
           </main>
           <Footer />

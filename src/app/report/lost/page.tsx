@@ -558,8 +558,12 @@ export default function ReportLostPage() {
       {/* 2. SUBMITTING & AI SCANNING STATE */}
       {/* ========================================================= */}
       {(workflowState === 'submitting' || workflowState === 'scanning') && (
-        <Card className="bg-white border-purple-200 shadow-soft-lg p-8 sm:p-12 text-center space-y-6">
-          <div className="relative mx-auto w-20 h-20 rounded-3xl bg-purple-100 text-purple-600 flex items-center justify-center shadow-soft-md">
+        <Card
+          className="bg-white border-purple-200 shadow-soft-lg p-8 sm:p-12 text-center space-y-6"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="relative mx-auto w-20 h-20 rounded-3xl bg-purple-100 text-purple-600 flex items-center justify-center shadow-soft-md" aria-hidden="true">
             <Sparkles className="w-10 h-10 animate-spin text-purple-600" />
             <div className="absolute inset-0 rounded-3xl border-2 border-purple-400/50 animate-ping" />
           </div>
@@ -571,16 +575,23 @@ export default function ReportLostPage() {
             <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
               {scanMessage}
             </h3>
-            <p className="text-xs text-slate-500 leading-relaxed font-medium">
+            <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Comparing category tokens, color signatures, campus building GPS vectors, and OCR text against all turned-in property logs.
             </p>
           </div>
 
           {/* Animated Neural Progress Meter */}
-          <div className="max-w-md mx-auto space-y-2">
-            <div className="flex justify-between text-xs font-bold text-slate-600">
+          <div
+            className="max-w-md mx-auto space-y-2"
+            role="progressbar"
+            aria-valuenow={scanProgress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Cross-correlation progress"
+          >
+            <div className="flex justify-between text-xs font-bold text-slate-700">
               <span>Cross-Correlation Progress</span>
-              <span className="font-mono text-purple-700">{scanProgress}%</span>
+              <span className="font-mono text-purple-700 font-black">{scanProgress}%</span>
             </div>
             <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
               <div

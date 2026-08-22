@@ -107,36 +107,46 @@ export function ReportFilters({
         </div>
 
         {/* Type Segmented Buttons (All / Lost / Found) */}
-        <div className="inline-flex bg-slate-100 p-1 rounded-2xl border border-slate-200/80 shrink-0 shadow-inner">
+        <div
+          role="radiogroup"
+          aria-label="Filter by item report type"
+          className="inline-flex bg-slate-100 p-1 rounded-2xl border border-slate-200/80 shrink-0 shadow-inner"
+        >
           <button
             type="button"
+            role="radio"
+            aria-checked={selectedType === 'all'}
             onClick={() => onTypeChange('all')}
-            className={`px-4 py-2 text-xs font-extrabold rounded-xl transition-all cursor-pointer ${
+            className={`min-h-[40px] px-3.5 sm:px-4 py-2 text-xs font-extrabold rounded-xl transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
               selectedType === 'all'
                 ? 'bg-white text-slate-900 shadow-soft-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                : 'text-slate-700 hover:text-slate-950'
             }`}
           >
             All Items
           </button>
           <button
             type="button"
+            role="radio"
+            aria-checked={selectedType === 'lost'}
             onClick={() => onTypeChange('lost')}
-            className={`px-4 py-2 text-xs font-extrabold rounded-xl transition-all cursor-pointer ${
+            className={`min-h-[40px] px-3.5 sm:px-4 py-2 text-xs font-extrabold rounded-xl transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 ${
               selectedType === 'lost'
                 ? 'bg-rose-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-rose-600'
+                : 'text-slate-700 hover:text-rose-700'
             }`}
           >
             Lost
           </button>
           <button
             type="button"
+            role="radio"
+            aria-checked={selectedType === 'found'}
             onClick={() => onTypeChange('found')}
-            className={`px-4 py-2 text-xs font-extrabold rounded-xl transition-all cursor-pointer ${
+            className={`min-h-[40px] px-3.5 sm:px-4 py-2 text-xs font-extrabold rounded-xl transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
               selectedType === 'found'
                 ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-emerald-600'
+                : 'text-slate-700 hover:text-emerald-700'
             }`}
           >
             Found
@@ -271,68 +281,103 @@ export function ReportFilters({
       {/* Active Filter Pills Bar */}
       {hasActiveFilters && (
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs">
-          <span className="font-bold text-slate-500 text-[11px] uppercase tracking-wider">
+          <span className="font-bold text-slate-600 text-[11px] uppercase tracking-wider">
             Active Filters:
           </span>
 
           {searchQuery && (
-            <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
+            <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-900 border border-indigo-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
               Query: &ldquo;{searchQuery}&rdquo;
-              <button type="button" onClick={() => onSearchChange('')} className="hover:text-indigo-950">
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                className="hover:text-indigo-950 p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
+                aria-label="Remove search query filter"
+              >
                 <X className="w-3 h-3" />
               </button>
             </span>
           )}
 
           {selectedType !== 'all' && (
-            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold capitalize">
+            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-900 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold capitalize">
               Type: {selectedType}
-              <button type="button" onClick={() => onTypeChange('all')} className="hover:text-slate-950">
+              <button
+                type="button"
+                onClick={() => onTypeChange('all')}
+                className="hover:text-slate-950 p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
+                aria-label="Remove type filter"
+              >
                 <X className="w-3 h-3" />
               </button>
             </span>
           )}
 
           {selectedCategory !== 'all' && (
-            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
+            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-900 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
               Category: {selectedCategory}
-              <button type="button" onClick={() => onCategoryChange('all')} className="hover:text-slate-950">
+              <button
+                type="button"
+                onClick={() => onCategoryChange('all')}
+                className="hover:text-slate-950 p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
+                aria-label="Remove category filter"
+              >
                 <X className="w-3 h-3" />
               </button>
             </span>
           )}
 
           {selectedBuilding !== 'all' && (
-            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
+            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-900 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
               Location: {selectedBuilding}
-              <button type="button" onClick={() => onBuildingChange('all')} className="hover:text-slate-950">
+              <button
+                type="button"
+                onClick={() => onBuildingChange('all')}
+                className="hover:text-slate-950 p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
+                aria-label="Remove location filter"
+              >
                 <X className="w-3 h-3" />
               </button>
             </span>
           )}
 
           {selectedConfidence !== 'all' && (
-            <span className="inline-flex items-center gap-1 bg-purple-50 text-purple-800 border border-purple-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
-              <Sparkles className="w-3 h-3" /> {selectedConfidence === 'high_match' ? 'High Match (>=85%)' : 'Has Match'}
-              <button type="button" onClick={() => onConfidenceChange('all')} className="hover:text-purple-950">
+            <span className="inline-flex items-center gap-1 bg-purple-50 text-purple-900 border border-purple-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
+              <Sparkles className="w-3 h-3" aria-hidden="true" /> {selectedConfidence === 'high_match' ? 'High Match (>=85%)' : 'Has Match'}
+              <button
+                type="button"
+                onClick={() => onConfidenceChange('all')}
+                className="hover:text-purple-950 p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 rounded"
+                aria-label="Remove match confidence filter"
+              >
                 <X className="w-3 h-3" />
               </button>
             </span>
           )}
 
           {selectedDate !== 'all' && (
-            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
+            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-900 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
               Date: {selectedDate}
-              <button type="button" onClick={() => onDateChange('all')} className="hover:text-slate-950">
+              <button
+                type="button"
+                onClick={() => onDateChange('all')}
+                className="hover:text-slate-950 p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
+                aria-label="Remove date filter"
+              >
                 <X className="w-3 h-3" />
               </button>
             </span>
           )}
 
           {selectedStatus !== 'all' && (
-            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
+            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-900 border border-slate-200 px-2.5 py-0.5 rounded-lg text-xs font-semibold">
               Status: {selectedStatus}
-              <button type="button" onClick={() => onStatusChange('all')} className="hover:text-slate-950">
+              <button
+                type="button"
+                onClick={() => onStatusChange('all')}
+                className="hover:text-slate-950 p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
+                aria-label="Remove status filter"
+              >
                 <X className="w-3 h-3" />
               </button>
             </span>
@@ -341,7 +386,7 @@ export function ReportFilters({
           <button
             type="button"
             onClick={onReset}
-            className="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline ml-auto cursor-pointer"
+            className="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline ml-auto cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 rounded p-1"
           >
             Clear All Filters
           </button>

@@ -2,11 +2,11 @@ import React from 'react';
 import { Database, ShieldCheck, Cpu } from 'lucide-react';
 
 export interface SystemStatusBadgeProps {
-  isMock: boolean;
-  dbConnected: boolean;
+  isMock?: boolean;
+  dbConnected?: boolean;
 }
 
-export function SystemStatusBadge({ isMock, dbConnected }: SystemStatusBadgeProps) {
+export function SystemStatusBadge({ isMock = true, dbConnected = false }: SystemStatusBadgeProps) {
   return (
     <div className="inline-flex items-center gap-3 bg-white border border-slate-200/90 rounded-full px-3.5 py-1.5 text-xs shadow-soft-xs">
       <div className="flex items-center gap-1.5">

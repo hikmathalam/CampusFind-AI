@@ -211,27 +211,27 @@ export function ImageUploader({
           role="button"
           aria-label="Drag and drop or click to upload item photo"
           className={cn(
-            'border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all duration-200 outline-none flex flex-col items-center justify-center',
+            'border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all duration-200 outline-none flex flex-col items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2',
             isDragging
               ? 'border-indigo-500 bg-indigo-50/70 scale-[1.01]'
-              : 'border-slate-300 bg-slate-50/60 hover:bg-slate-100/80 hover:border-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20'
+              : 'border-slate-300 bg-slate-50/60 hover:bg-slate-100/80 hover:border-slate-400'
           )}
         >
           {isUploading ? (
-            <div className="space-y-2 py-4">
-              <div className="w-10 h-10 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="space-y-2 py-4" aria-live="polite">
+              <div className="w-10 h-10 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" aria-hidden="true" />
               <p className="text-xs font-bold text-indigo-600">Processing visual evidence...</p>
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-soft-xs">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-soft-xs" aria-hidden="true">
                 <UploadCloud className="w-6 h-6 stroke-[1.75]" />
               </div>
               <div>
                 <p className="text-sm font-extrabold text-slate-900">
                   <span className="text-indigo-600 underline">Click to upload</span> or drag and drop
                 </p>
-                <p className="text-xs text-slate-500 mt-1 font-medium">
+                <p className="text-xs text-slate-600 mt-1 font-medium">
                   PNG, JPG, WebP, or GIF (max. 5MB)
                 </p>
               </div>
@@ -242,23 +242,23 @@ export function ImageUploader({
 
       {/* Error Feedback Message */}
       {displayError && (
-        <div className="flex items-center gap-1.5 text-xs text-rose-600 font-semibold mt-1">
-          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+        <div role="alert" className="flex items-center gap-1.5 text-xs text-rose-600 font-semibold mt-1">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{displayError}</span>
         </div>
       )}
 
       {/* Helper Text */}
       {!displayError && helperText && (
-        <p className="text-xs text-slate-500 leading-relaxed font-medium">
+        <p className="text-xs text-slate-600 leading-relaxed font-medium">
           {helperText}
         </p>
       )}
 
       {/* Demo Preset Quick-Pick Chips */}
       <div className="pt-2">
-        <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-          <Sparkles className="w-3 h-3 text-purple-600" />
+        <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">
+          <Sparkles className="w-3 h-3 text-purple-600" aria-hidden="true" />
           <span>Demo Presets (1-Click Sample Photos):</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -271,7 +271,7 @@ export function ImageUploader({
                 setLocalError(null);
                 onChange(preset.url);
               }}
-              className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-purple-50 hover:border-purple-300 hover:text-purple-700 transition-all shadow-soft-xs cursor-pointer"
+              className="min-h-[38px] text-[11px] font-bold px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-purple-50 hover:border-purple-300 hover:text-purple-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 transition-all shadow-soft-xs cursor-pointer flex items-center gap-1"
             >
               + {preset.name}
             </button>
